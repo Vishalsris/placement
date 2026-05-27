@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Community Event Portal</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Internal CSS -->
+    <style>
+        body{
+            background-color:#f0f8ff;
+        }
+
+        #welcomeBanner{
+            background-color:blue;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+    </style>
+
+    <script>
+        // Phone Validation
+        function validatePhone() {
+            let phone = document.getElementById("phone").value;
+            if(phone.length != 10){
+                alert("Enter valid 10 digit phone number");
+            }
+        }
+
+        // Event Fee Display
+        function showFee() {
+            let event = document.getElementById("eventType").value;
+            let fee = "";
+
+            if(event == "Music")
+                fee = "₹200";
+            else if(event == "Sports")
+                fee = "₹150";
+            else if(event == "Workshop")
+                fee = "₹300";
+
+            document.getElementById("feeDisplay").innerHTML =
+                "Event Fee: " + fee;
+
+            localStorage.setItem("preferredEvent", event);
+        }
+
+        // Form Submit
+        function submitForm() {
+            document.getElementById("outputMsg").value =
+                "Registration Successful!";
+            alert("Form Submitted Successfully");
+        }
+
+        // Double Click Image
+        function enlargeImage(img) {
+            img.style.width = "300px";
+            img.style.height = "200px";
+        }
+
+        // Character Count
+        function countChars() {
+            let text =
+                document.getElementById("feedback").value;
+            document.getElementById("charCount").innerHTML =
+                "Characters: " + text.length;
+        }
+
+        // Video Ready
+        function videoReady() {
+            document.getElementById("videoMsg").innerHTML =
+                "Video ready to play";
+        }
+
+        // Warn before leaving
+        window.onbeforeunload = function () {
+            return "Your form is not saved!";
+        };
+
+        // Load Preferred Event
+        window.onload = function () {
+            let saved =
+                localStorage.getItem("preferredEvent");
+
+            if(saved){
+                document.getElementById("eventType").value = saved;
+            }
+        }
+
+        // Clear Storage
+        function clearPrefs(){
+            localStorage.clear();
+            sessionStorage.clear();
+            alert("Preferences Cleared");
+        }
+
+        // Geolocation
+        function findLocation(){
+            if(navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(
+                    showPosition,
+                    showError,
+                    {
+                        enableHighAccuracy:true,
+                        timeout:5000
+                    }
+                );
+            }
+        }
+
+        function showPosition(position){
+            document.getElementById("location").innerHTML =
+                "Latitude: " + position.coords.latitude +
+                "<br>Longitude: " + position.coords.longitude;
+        }
+
+        function showError(error){
+            alert("Error getting location");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <a href="help.html" target="_blank">
+                    Help
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header id="mainHeader">
+
+        <!-- Inline Style -->
+        <h1 style="color:red;">
+            Local Community Event Portal
+        </h1>
+
+        <div id="welcomeBanner">
+            Welcome Resident!
+            <span style="color:red; font-weight:bold;">
+                Special Offer: Free Entry for Kids
+            </span>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main id="home">
+
+        <section>
+            <h2 class="sectionTitle">About the Portal</h2>
+
+            <p class="highlight">
+                This portal helps residents register for
+                events and access community services.
+            </p>
+        </section>
+
+        <!-- Event Cards -->
+        <section id="events">
+
+            <h2 class="sectionTitle">Upcoming Events</h2>
+
+            <div class="eventCard">
+                <h3>Music Festival</h3>
+                <p>Enjoy live performances and food stalls.</p>
+            </div>
+
+            <div class="eventCard hiddenBox">
+                visibility hidden example
+            </div>
+
+            <div class="eventCard noDisplay">
+                display none example
+            </div>
+
+        </section>
+
+        <!-- Image Gallery -->
+        <section>
+            <h2 class="sectionTitle">Event Gallery</h2>
+
+            <table>
+                <caption>Community Events</caption>
+
+                <tr>
+                    <td>
+                        <img src="https://via.placeholder.com/150"
+                             alt="Event1"
+                             title="Music Event"
+                             class="galleryImg"
+                             ondblclick="enlargeImage(this)">
+                    </td>
+
+                    <td>
+                        <img src="https://via.placeholder.com/150"
+                             alt="Event2"
+                             title="Sports Event"
+                             class="galleryImg"
+                             ondblclick="enlargeImage(this)">
+                    </td>
+
+                    <td>
+                        <img src="https://via.placeholder.com/150"
+                             alt="Event3"
+                             title="Workshop"
+                             class="galleryImg"
+                             ondblclick="enlargeImage(this)">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Music Fest</td>
+                    <td>Sports Day</td>
+                    <td>Workshop</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Registration Form -->
+        <section>
+
+            <h2 class="sectionTitle">Event Registration</h2>
+
+            <form>
+
+                <input type="text"
+                       placeholder="Enter Name"
+                       required
+                       autofocus>
+
+                <input type="email"
+                       placeholder="Enter Email"
+                       required>
+
+                <input type="text"
+                       id="phone"
+                       placeholder="Phone Number"
+                       onblur="validatePhone()">
+
+                <input type="date" required>
+
+                <select id="eventType" onchange="showFee()">
+                    <option>Music</option>
+                    <option>Sports</option>
+                    <option>Workshop</option>
+                </select>
+
+                <p id="feeDisplay"></p>
+
+                <textarea id="feedback"
+                          placeholder="Feedback"
+                          onkeyup="countChars()"></textarea>
+
+                <p id="charCount">Characters: 0</p>
+
+                <button type="button"
+                        onclick="submitForm()">
+                    Register
+                </button>
+
+                <button type="button"
+                        onclick="clearPrefs()">
+                    Clear Preferences
+                </button>
+
+                <output id="outputMsg"></output>
+
+            </form>
+        </section>
+
+        <!-- News Columns -->
+        <section>
+            <h2 class="sectionTitle">Community Bulletin</h2>
+
+            <div class="newsColumns">
+                The city council has announced multiple
+                cultural and sports events for this month.
+                Residents are encouraged to participate in
+                social activities and workshops. New food
+                stalls, awareness programs, and health camps
+                are also being organized throughout the city.
+                Volunteers are welcome to support the
+                initiatives and help create a vibrant
+                community environment.
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section>
+
+            <h2 class="sectionTitle">Promo Video</h2>
+
+            <video width="400"
+                   controls
+                   oncanplay="videoReady()">
+
+                <source src="sample.mp4" type="video/mp4">
+            </video>
+
+            <p id="videoMsg"></p>
+        </section>
+
+        <!-- Geolocation -->
+        <section>
+
+            <h2 class="sectionTitle">Nearby Events</h2>
+
+            <button onclick="findLocation()">
+                Find Nearby Events
+            </button>
+
+            <p id="location"></p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>
+            © 2026 Local Community Portal
+        </p>
+    </footer>
+
+</body>
+</html>
